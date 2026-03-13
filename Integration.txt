@@ -1,0 +1,19 @@
+If we need a NotificationService that sends an email when a task is completed,
+I would choose an asynchronous integration pattern.
+
+Using synchronous HTTP requests would tightly couple the services and slow down the Task Service.
+
+Instead, I would publish an event when OnTaskCompleted is triggered.
+
+Technologies that can be used:
+- RabbitMQ
+- Kafka
+- Azure Service Bus
+
+Flow:
+Task Service -> publish event -> message broker -> Notification Service -> send email.
+
+Advantages:
+- loose coupling
+- better scalability
+- fault tolerance

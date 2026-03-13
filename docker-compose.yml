@@ -1,0 +1,7 @@
+version: '3'
+
+services:
+  tasktracker:
+    build: .
+    ports:
+      - "5000:80"
